@@ -1,0 +1,6 @@
+{
+  "name": "Ishani Personal Assistant",
+  "description": "A futuristic personal AI assistant named ISHANI, inspired by JARVIS, with advanced voice recognition, text-to-speech feedback, a gorgeous holographic audio visualizer, and productivity tools like dynamic notes and smart task tracking.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

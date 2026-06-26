@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISHANI Cognitive Assistant</title>
+    <script>
+      // Prevent crash when third-party libraries try to overwrite window.fetch in sandbox iframe environments
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          var patch = function(obj) {
+            if (!obj) return;
+            try {
+              var desc = Object.getOwnPropertyDescriptor(obj, 'fetch');
+              if (desc && !desc.configurable) {
+                // If it is not configurable, we cannot redefine it.
+                // But if it is writable or has a setter already, we don't need to do anything.
+                return;
+              }
+              Object.defineProperty(obj, 'fetch', {
+                get: function() {
+                  return originalFetch;
+                },
+                set: function(val) {
+                  console.warn('Fetch override intercepted:', val);
+                  originalFetch = val;
+                },
+                configurable: true,
+                enumerable: true
+              });
+            } catch (e) {
+              console.warn('Could not patch fetch on', obj, e);
+            }
+          };
+          patch(window);
+          patch(self);
+          if (typeof globalThis !== 'undefined') {
+            patch(globalThis);
+          }
+        } catch (err) {
+          console.error('Fetch stabilizer error:', err);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
